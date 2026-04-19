@@ -1,0 +1,30 @@
+CREATE DATABASE nearby_recommender;
+USE nearby_recommender;
+
+CREATE TABLE places (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(150) NOT NULL,
+    mood_tags VARCHAR(255),               
+    category VARCHAR(50),                 
+    latitude DOUBLE NOT NULL,
+    longitude DOUBLE NOT NULL,
+    address VARCHAR(255),
+    rating DECIMAL(3,1) DEFAULT 4.0,
+    open_hours VARCHAR(100),            
+    special_feature TEXT,               
+    price_range ENUM('low', 'medium', 'high') DEFAULT 'medium'
+);
+
+INSERT INTO places (name, mood_tags, category, latitude, longitude, address, rating, open_hours, special_feature, price_range) VALUES
+('Nimrah Cafe & Bakery', 'quickbite,budget,work', 'cafe', 17.3616, 78.4747, 'Near Charminar, Old City', 4.4, '24 hours', 'Famous Irani chai + Osmania biscuit, open late night', 'low'),
+('Starbucks - Hitech City', 'work,quiet', 'cafe', 17.4440, 78.3880, 'Hitech City, near Cyber Towers', 4.2, '08:00-23:00', 'Good WiFi, power sockets, quiet corners for laptop work', 'medium'),
+('The Sky Kitchen', 'date,romantic', 'restaurant', 17.4160, 78.4470, 'Jubilee Hills', 4.5, '12:00-23:00', 'Rooftop view of city & KBR Park, candle-light vibe', 'high'),
+('Hotel Shadab', 'quickbite,budget', 'restaurant', 17.3660, 78.4750, 'Near Charminar, Old City', 4.3, '11:00-01:00', 'Legendary Hyderabadi biryani, affordable & tasty', 'low'),
+('Roast 24x7', 'work', 'cafe', 17.4500, 78.3900, 'Gachibowli area', 4.4, '24 hours', '24/7 open, strong coffee, work-friendly seating', 'medium'),
+('Olive Bistro', 'date,romantic', 'restaurant', 17.3800, 78.4800, 'Near Durgam Cheruvu', 4.6, '12:00-23:30', 'Lakeside Mediterranean, scenic romantic ambience', 'high'),
+('Paradise Biryani', 'quickbite,budget', 'restaurant', 17.4000, 78.4500, 'Multiple branches, e.g. Secunderabad', 4.3, '11:00-23:00', 'Iconic biryani chain, quick service', 'low'),
+('Subko Hyderabad', 'work,quiet', 'cafe', 17.4200, 78.3400, 'Sattva Knowledge City', 4.5, '08:00-22:00', 'Speciality coffee, calm vibe for focused work', 'medium'),
+('Glass Onion', 'date', 'restaurant', 17.4300, 78.4100, 'Near Golf Course', 4.4, '12:00-23:00', 'Outdoor seating with golf course view, great for dates', 'high'),
+('Gokul Chat Bhandar', 'quickbite,budget', 'streetfood', 17.3900, 78.4800, 'Central Hyderabad', 4.2, '10:00-22:00', 'Famous chats & quick snacks, super cheap', 'low');
+
+select * from places;

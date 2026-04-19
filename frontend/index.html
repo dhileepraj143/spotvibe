@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpotVibe - Smart Place Recommender</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="background"></div>
+
+<div class="container">
+    <header>
+        <div class="logo">
+            <span class="logo-icon">🌟</span>
+            <h1>SpotVibe</h1>
+        </div>
+        <p>Discover the perfect place based on your current vibe</p>
+    </header>
+
+    <section class="mood-section">
+        <h2>What's your vibe today?</h2>
+        <div class="mood-grid">
+            <div class="mood-card" data-mood="work">
+                <div class="emoji">💼</div>
+                <h3>Work Mode</h3>
+                <p>Quiet cafes & productive spots</p>
+            </div>
+            <div class="mood-card" data-mood="date">
+                <div class="emoji">❤️</div>
+                <h3>Date Night</h3>
+                <p>Romantic & cozy places</p>
+            </div>
+            <div class="mood-card" data-mood="quickbite">
+                <div class="emoji">🍔</div>
+                <h3>Quick Bite</h3>
+                <p>Fast & tasty food spots</p>
+            </div>
+            <div class="mood-card" data-mood="budget">
+                <div class="emoji">💰</div>
+                <h3>Budget Friendly</h3>
+                <p>Affordable & value places</p>
+            </div>
+        </div>
+
+        <div class="sort-options">
+            <button class="sort-btn active" data-sort="distance">📍 Nearest First</button>
+            <button class="sort-btn" data-sort="rating">⭐ Highest Rated</button>
+        </div>
+    </section>
+
+    <div class="action-area">
+        <button id="findBtn" class="find-btn">
+            <span class="btn-icon">📍</span>
+            Find Best Places Near Me
+        </button>
+    </div>
+
+    <div id="loading" class="loading hidden">
+        <div class="spinner"></div>
+        <p>Finding perfect spots for your vibe...</p>
+    </div>
+
+    <div id="results" class="results"></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
